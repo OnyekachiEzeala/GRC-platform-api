@@ -1,15 +1,8 @@
 from django.contrib.auth.models import AnonymousUser
 from django.test import TestCase
 
-from .models import OrgNode, Record, Tenant, User
-
-
-def make_tree(tenant, prefix):
-    chain, parent = {}, None
-    for t in ["holding", "subsidiary", "branch", "division", "department", "unit"]:
-        parent = OrgNode.objects.create(tenant=tenant, type=t, name=f"{prefix}-{t}", parent=parent)
-        chain[t] = parent
-    return chain
+from grc.models import OrgNode, Record, Tenant, User
+from grc.tests.factories import make_tree
 
 
 class TenantManagerTests(TestCase):

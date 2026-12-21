@@ -1,8 +1,8 @@
 from rest_framework.test import APITestCase
 
-from .models import OrgNode, Record, Tenant, User
-from .services import MoveNotAllowed, move_node
-from .tests import make_tree
+from grc.models import OrgNode, Record, Tenant, User
+from grc.services import MoveNotAllowed, move_node
+from grc.tests.factories import make_tree
 
 
 class MoveTests(APITestCase):

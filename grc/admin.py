@@ -1,7 +1,4 @@
 from django.contrib import admin
-
-# Register your models here.
-# from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 
 from .models import OrgNode, Record, Tenant, User
@@ -17,18 +14,18 @@ class GRCUserAdmin(UserAdmin):
     )
 
 
-# @admin.register(OrgNode)
-# class OrgNodeAdmin(admin.ModelAdmin):
-#     list_display = ("name", "type", "tenant", "parent")
-#     list_filter = ("tenant", "type")
-#     search_fields = ("name",)
+@admin.register(OrgNode)
+class OrgNodeAdmin(admin.ModelAdmin):
+    list_display = ("name", "type", "tenant", "parent")
+    list_filter = ("tenant", "type")
+    search_fields = ("name",)
 
-#     def get_readonly_fields(self, request, obj=None):
-#         # Structure is set when a node is created. Restructuring goes through the move service.
-#         if obj:
-#             return ("tenant", "parent", "type", "path")
-#         return ()
+    def get_readonly_fields(self, request, obj=None):
+        # Structure is set when a node is created. Restructuring goes through the move service.
+        if obj:
+            return ("tenant", "parent", "type", "path")
+        return ()
+
 
 admin.site.register(Tenant)
-admin.site.register(OrgNode)
 admin.site.register(Record)

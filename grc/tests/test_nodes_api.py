@@ -1,7 +1,7 @@
 from rest_framework.test import APITestCase
 
-from .models import OrgNode, Tenant, User
-from .tests import make_tree
+from grc.models import OrgNode, Tenant, User
+from grc.tests.factories import make_tree
 
 
 class NodeTreeEndpointTests(APITestCase):

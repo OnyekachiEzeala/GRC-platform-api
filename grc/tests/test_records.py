@@ -2,8 +2,8 @@ from django.db import IntegrityError, transaction
 from django.db.models import ProtectedError
 from rest_framework.test import APIClient, APITestCase
 
-from .models import OrgNode, Record, Tenant, User
-from .tests import make_tree
+from grc.models import Record, Tenant, User
+from grc.tests.factories import make_tree
 
 
 class RecordRuleTests(APITestCase):

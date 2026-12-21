@@ -1,12 +1,37 @@
+from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
 from django.db.models import TextField, Value
 from django.db.models.functions import Concat, Substr
 
-from .models import PARENT_TYPE, NodeType, OrgNode
+from grc.models import PARENT_TYPE, NodeType, OrgNode
+
+
+class NodeNotAllowed(Exception):
+    """Creating a node would break a tree rule."""
 
 
 class MoveNotAllowed(Exception):
-    pass
+    """Moving a node would break a tree rule."""
+
+
+@transaction.atomic
+def create_node(*, tenant, node_type, name, parent=None):
+    """
+    Create a node in `tenant`'s tree.
+
+    The tenant is always passed in by the caller (taken from the logged-in user),
+    never read from request data. Raises NodeNotAllowed for a second holding,
+    a parent of the wrong type, or a parent from another tenant.
+    """
+    if node_type == NodeType.HOLDING and OrgNode.objects.filter(
+            tenant=tenant, type=NodeType.HOLDING).exists():
+        raise NodeNotAllowed("This tenant already has a holding.")
+    node = OrgNode(tenant=tenant, type=node_type, name=name, parent=parent)
+    try:
+        node.save()  # builds the path and runs the parent-type and same-tenant rules
+    except DjangoValidationError as exc:
+        raise NodeNotAllowed(" ".join(exc.messages)) from exc
+    return node
 
 
 @transaction.atomic

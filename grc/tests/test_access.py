@@ -2,8 +2,8 @@ import base64
 
 from rest_framework.test import APIClient, APITestCase
 
-from .models import OrgNode, Tenant, User
-from .tests import make_tree
+from grc.models import OrgNode, Tenant, User
+from grc.tests.factories import make_tree
 
 
 def basic(username, password):
